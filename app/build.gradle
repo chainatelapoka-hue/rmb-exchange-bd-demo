@@ -1,0 +1,41 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.chainatelapoka.rmbexchangedemo'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId 'com.chainatelapoka.rmbexchangedemo'
+        minSdk 21            // runs on Android 5.0+ (incl. Android 8.1 phones)
+        targetSdk 34
+        versionCode (System.getenv('VERSION_CODE') ?: '1') as int
+        versionName '1.0-demo'
+    }
+
+    signingConfigs {
+        release {
+            // CI provides the keystore through env vars (see .github/workflows/build-apk.yml)
+            def ks = System.getenv('KEYSTORE_FILE')
+            if (ks) {
+                storeFile file(ks)
+                storePassword System.getenv('STORE_PASSWORD')
+                keyAlias System.getenv('KEY_ALIAS') ?: 'rmbdemo'
+                keyPassword System.getenv('KEY_PASSWORD')
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            if (System.getenv('KEYSTORE_FILE')) signingConfig signingConfigs.release
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
