@@ -10,7 +10,7 @@ android {
         applicationId 'com.chainatelapoka.rmbexchangedemo'
         minSdk 21            // runs on Android 5.0+ (incl. Android 8.1 phones)
         targetSdk 34
-        versionCode (System.getenv('VERSION_CODE') ?: '1') as int
+        versionCode Integer.parseInt(System.getenv('VERSION_CODE') ?: '1')
         versionName '1.0-demo'
     }
 
